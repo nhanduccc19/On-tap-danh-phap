@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hóa vô cơ | Ôn tập danh pháp & tên phức chất</title>
+<style>
+:root{color-scheme:light dark;--bg:#edf2f7;--paper:#fff;--ink:#182539;--muted:#64748b;--line:#dce4ed;--blue:#1b50a4;--blue2:#e8f0ff;--green:#187248;--gbg:#ddf3e8;--red:#b62938;--rbg:#ffeaeb;--amber:#8d5d0c;--abg:#fff4d6;--soft:#f4f7fb;--head:#153764}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1722;--paper:#18222f;--ink:#e6edf6;--muted:#93a4b8;--line:#2b3a4d;--blue:#6aa0f0;--blue2:#1c2f4d;--green:#5fd39a;--gbg:#163527;--red:#ff8590;--rbg:#3b1d22;--amber:#f0c36a;--abg:#3a2f12;--soft:#1f2b3a;--head:#0d2342}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif}
+header{background:var(--head);color:#fff;padding:22px 20px}header>div{max-width:1100px;margin:auto}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b7cfee;font-weight:700}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.2;margin:7px 0 4px}header p{margin:3px 0;color:#d6e4f6;font-size:13px}
+main{max-width:1100px;margin:auto;padding:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 10px}
+button{font:inherit;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 14px;color:var(--ink);font-weight:650;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--blue);background:var(--blue2)}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover:not(:disabled){background:var(--blue);filter:brightness(1.12);color:#fff}
+.hide{display:none!important}.small{font-size:12px;color:var(--muted)}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:12px 0}.row label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:4px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.topic{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--paper)}
+.topic input{margin-top:4px;width:17px;height:17px}.topic b{display:block}.topic span{font-size:12px;color:var(--muted)}
+.topic:has(input:checked){border-color:var(--blue);background:var(--blue2)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue2);padding:2px 10px;border-radius:20px}
+.qn{font-size:13px;color:var(--muted);margin:8px 0 4px}
+.stem{font-size:18px;font-weight:600;margin:4px 0 12px}
+.big{font-size:26px;font-weight:600;background:var(--soft);border-radius:10px;padding:14px 16px;margin:8px 0 14px;overflow-x:auto;white-space:nowrap}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font-weight:500;font-size:16px;padding:12px 14px}
+.opt i{font-style:normal;font-weight:800;min-width:26px;height:26px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.opt.sel{background:var(--blue2);border-color:var(--blue)}.opt.ok{background:var(--gbg);border-color:var(--green)}.opt.bad{background:var(--rbg);border-color:var(--red)}
+.opt:disabled{opacity:1;cursor:default}.opt .f{white-space:nowrap;overflow-x:auto;font-size:17px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:9px;border:1px solid var(--line)}.fb.ok{background:var(--gbg);border-color:var(--green)}.fb.bad{background:var(--rbg);border-color:var(--red)}
+.fb .note{margin-top:8px;padding:8px 10px;background:var(--abg);color:var(--amber);border-radius:7px;font-size:13px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}.stat{background:var(--soft);padding:8px;border-radius:8px;text-align:center}.stat strong{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+.track{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin:6px 0 12px}.track i{display:block;height:100%;background:var(--blue);transition:width .2s}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-height:320px;overflow:auto;padding:2px}
+.map button{font-size:12px;padding:6px 0;border-radius:6px}.map .chosen{background:var(--blue2);color:var(--blue)}.map .correct{background:var(--gbg);color:var(--green);border-color:var(--green)}.map .wrong{background:var(--rbg);color:var(--red);border-color:var(--red)}.map .cur{outline:2px solid var(--blue);outline-offset:1px}
+.wide{width:100%;margin-top:8px}
+.score{font-size:46px;font-weight:800;color:var(--blue);line-height:1}
+.bars{display:grid;gap:8px;margin:14px 0}.bar{display:grid;grid-template-columns:minmax(120px,260px) 1fr 60px;gap:10px;align-items:center;font-size:13px}
+.bar .t{height:10px;background:var(--line);border-radius:10px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--green)}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}.item .ans{font-size:14px;margin-top:6px}
+sub,sup{line-height:0}
+.big.wrap{white-space:normal;font-size:20px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}main{padding:12px}.bar{grid-template-columns:110px 1fr 50px}}
+</style></head><body>
+<header><div><div class="eyebrow">Hóa vô cơ · Chương 0 · Danh pháp</div><h1>Ôn tập tên các chất: danh pháp & phức chất</h1>
+<p>Dựa trên slide “Danh pháp các hợp chất vô cơ” – tên truyền thống, IUPAC, tên phối tử, tên kim loại, ~70 phức chất.</p></div></header>
+<main>
+<section id="setup">
+  <div class="panel"><h2>1. Chọn nội dung ôn tập</h2><div class="topics" id="topics"></div>
+    <div class="row"><button id="all">Chọn tất cả</button><button id="none">Bỏ chọn</button></div></div>
+  <div class="panel"><h2>2. Thiết lập</h2>
+    <div class="row">
+      <div><label>Chế độ</label><select id="mode"><option value="study">Luyện tập (biết đúng/sai ngay)</option><option value="test">Thi thử (chấm khi nộp)</option></select></div>
+      <div><label>Số câu</label><select id="count"><option>10</option><option selected>20</option><option>30</option><option>50</option><option value="all">Tất cả</option></select></div>
+      <div><button class="primary" id="start">Bắt đầu làm bài</button></div>
+      <div><button id="retry">Ôn lại câu từng sai (<span id="wc">0</span>)</button></div>
+    </div>
+    <p class="small" id="pool"></p></div>
+</section>
+<section id="quiz" class="hide">
+  <div class="top"><button id="back">← Thoát</button><span class="tag" id="topicTag"></span></div>
+  <div class="layout">
+    <div class="panel"><div class="qn" id="qn"></div><div class="stem" id="stem"></div><div class="big hide" id="big"></div>
+      <div class="opts" id="opts"></div><div class="fb hide" id="fb"></div>
+      <div class="nav"><button id="prev">← Câu trước</button><button class="primary" id="next">Câu tiếp →</button></div></div>
+    <aside class="panel"><h2>Tiến độ</h2>
+      <div class="stats"><div class="stat"><strong id="sDone">0</strong><span>Đã làm</span></div><div class="stat"><strong id="sOk" style="color:var(--green)">0</strong><span>Đúng</span></div><div class="stat"><strong id="sBad" style="color:var(--red)">0</strong><span>Sai</span></div></div>
+      <div class="track"><i id="bar"></i></div><div class="map" id="map"></div>
+      <button class="primary wide" id="submit">Nộp bài</button></aside>
+  </div>
+</section>
+<section id="result" class="hide"><div class="panel" id="resbox"></div></section>
+<p class="small">Ghi chú: các tên được viết theo chính tả chuẩn (chloride, chlorate, hexa…) thay cho các lỗi đánh máy trong slide (clo-, hecxa, tric…). Câu có ⚠ là chỗ tên trong slide chưa chính xác, đã được chỉnh lại.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fm=s=>s.replace(/\^([0-9]*[+\-])/g,'<sup>$1</sup>').replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>');
+function pick(correct,...lists){const out=[correct];for(const l of lists)for(const p of shuffle(l)){if(out.length>=4)return out;if(!out.includes(p))out.push(p)}return out}
+
+/* ---------- DỮ LIỆU ---------- */
+// Acid / muối. g = nhóm để chọn đáp án nhiễu
+const ACID=[
+ {g:'h',f:'HF',a:'acid florhydric',sf:'NaF',s:'natri florua'},
+ {g:'h',f:'HCl',a:'acid clorhydric',sf:'NaCl',s:'natri clorua'},
+ {g:'h',f:'HBr',a:'acid bromhydric',sf:'NaBr',s:'natri bromua'},
+ {g:'h',f:'HI',a:'acid iodohydric',sf:'KI',s:'kali iodua',note:'Slide ghi “Natri iodua” cho KI; KI là kali iodua.'},
+ {g:'h',f:'H2S',a:'acid sulfuhydric',sf:'Na2S',s:'natri sulfua'},
+ {g:'o',f:'H3BO3',a:'acid boric',sf:'Na3BO3',s:'natri borate'},
+ {g:'o',f:'H4SiO4',a:'acid silicic',sf:'Na4SiO4',s:'natri orthosilicate',note:'Slide ghi “octosilicate”, tên đúng là orthosilicate.'},
+ {g:'o',f:'H2SiO3',a:'acid metasilicic',sf:'Na2SiO3',s:'natri metasilicate'},
+ {g:'sn',f:'H2SO3',a:'acid sulfurous',sf:'Na2SO3',s:'natri sulfite'},
+ {g:'sn',f:'HNO2',a:'acid nitrous',sf:'NaNO2',s:'natri nitrite'},
+ {g:'sn',f:'H2SO4',a:'acid sulfuric',sf:'Na2SO4',s:'natri sulfate'},
+ {g:'sn',f:'HNO3',a:'acid nitric',sf:'NaNO3',s:'natri nitrate'},
+ {g:'cl',f:'HClO',a:'acid hypochlorous',sf:'NaClO',s:'natri hypochlorite'},
+ {g:'cl',f:'HClO2',a:'acid chlorous',sf:'NaClO2',s:'natri chlorite'},
+ {g:'cl',f:'HClO3',a:'acid chloric',sf:'NaClO3',s:'natri chlorate'},
+ {g:'cl',f:'HClO4',a:'acid perchloric',sf:'NaClO4',s:'natri perchlorate'}];
+ACID.find(x=>x.f==='H2SiO3').note='Acid metasilicic suy ra từ muối natri metasilicate (Na2SiO3) trong slide.';
+const CATION=[{f:'Cu^+',n:'ion đồng (I)'},{f:'Cu^2+',n:'ion đồng (II)'},{f:'NH4^+',n:'ion ammoni'}];
+const PRE=[[1,'mono'],[2,'di'],[3,'tri'],[4,'tetra'],[5,'penta'],[6,'hexa'],[7,'hepta'],[8,'octa'],[9,'nona'],[10,'deca'],[11,'undeca'],[12,'dodeca']];
+const GPRE=[[2,'bis'],[3,'tris'],[4,'tetrakis'],[5,'pentakis']];
+const LIG=[ // anion
+ {f:'F^-',n:'fluoro',t:'Anion'},{f:'Cl^-',n:'chloro',t:'Anion'},{f:'Br^-',n:'bromo',t:'Anion'},{f:'I^-',n:'iodo',t:'Anion'},
+ {f:'SO3^2-',n:'sulfito',t:'Anion'},{f:'S2O3^2-',n:'thiosulfato',t:'Anion'},{f:'C2O4^2-',n:'oxalato',t:'Anion'},{f:'CO3^2-',n:'carbonato',t:'Anion'},
+ {f:'OH^-',n:'hydroxo',t:'Anion'},{f:'CN^-',n:'cyano',t:'Anion'},{f:'NO2^-  (liên kết qua N)',n:'nitro',t:'Anion'},{f:'ONO^-  (liên kết qua O)',n:'nitrito',t:'Anion'},
+ {f:'NO3^-',n:'nitrato',t:'Anion'},{f:'SCN^-  (liên kết qua S)',n:'thiocyanato',t:'Anion'},{f:'NCS^-  (liên kết qua N)',n:'isothiocyanato',t:'Anion'},
+ {f:'CH3COO^-',n:'acetato',t:'Anion'},{f:'O^2-',n:'oxo',t:'Anion'},{f:'H^-',n:'hydrido',t:'Anion',note:'Slide ghi “hydride”; tên phối tử (quy tắc -ide → -o) là hydrido.'},
+ // phân tử
+ {f:'C2H4',n:'ethylene',t:'Phân tử trung hòa'},{f:'C5H5N',n:'pyridine (py)',t:'Phân tử trung hòa'},{f:'CH3NH2',n:'methylamine',t:'Phân tử trung hòa'},
+ {f:'C6H6',n:'benzene',t:'Phân tử trung hòa'},{f:'H2N-CH2CH2-NH2',n:'ethylenediamine (en)',t:'Phân tử trung hòa'},{f:'NH(CH2CH2NH2)2',n:'diethylenetriamine (dien)',t:'Phân tử trung hòa'},
+ // đặc biệt
+ {f:'H2O',n:'aqua',t:'Tên đặc biệt'},{f:'NH3',n:'ammine',t:'Tên đặc biệt'},{f:'CO',n:'carbonyl',t:'Tên đặc biệt'},{f:'NO',n:'nitrosyl',t:'Tên đặc biệt'},
+ {f:'O2',n:'dioxygen',t:'Tên đặc biệt'},{f:'N2',n:'dinitrogen',t:'Tên đặc biệt'}];
+const METAL=[ // sym, cation, anion
+ ['Fe','iron','ferrate'],['Cu','copper','cuprate'],['Pb','lead','plumbate'],['Ag','silver','argentate'],['Au','gold','aurate'],['Sn','tin','stannate'],
+ ['Pt','platinum','platinate'],['Cr','chromium','chromate'],['Co','cobalt','cobaltate'],['Ni','nickel','nickelate'],['Hg','mercury','mercurate'],['Pd','palladium','palladate'],['Zn','zinc','zincate']];
+const LATIN=[['Al','aluminium'],['Ag','argentum'],['Au','aurum'],['Cu','cuprum'],['Fe','ferrum'],['Hg','hydrargyrum'],['Pb','plumbum'],['S','sulfur'],['Sn','stannum'],['Zn','zincum']];
+// Phức chất: f công thức, n tên, g nhóm kim loại, note
+const CX=[
+ {g:'Fe',f:'K4[Fe(CN)6]',n:'potassium hexacyanoferrate(II)'},
+ {g:'Fe',f:'K3[Fe(CN)6]',n:'potassium hexacyanoferrate(III)'},
+ {g:'Fe',f:'[FeCl2(H2O)4]^+',n:'ion tetraaquadichloroiron(III)'},
+ {g:'Fe',f:'K3[Fe(CN)5(CO)]',n:'potassium carbonylpentacyanoferrate(II)'},
+ {g:'Fe',f:'Fe(acac)3',n:'tris(acetylacetonato)iron(III)'},
+ {g:'Fe',f:'[Fe(SCN)(H2O)5]SO4',n:'pentaaqua(thiocyanato-N)iron(III) sulfate'},
+ {g:'Fe',f:'Ca2[Fe(CN)6]',n:'calcium hexacyanoferrate(II)'},
+ {g:'Fe',f:'[Fe(C5H5)2]',n:'bis(cyclopentadienyl)iron(II)'},
+ {g:'Cu',f:'[Cu(H2N-CH2-CH2-NH2)2]SO4',n:'bis(ethylenediamine)copper(II) sulfate'},
+ {g:'Cu',f:'Na2[Cu(OH)4]',n:'sodium tetrahydroxocuprate(II)'},
+ {g:'Cu',f:'[CuCl2]^-',n:'ion dichlorocuprate(I)'},
+ {g:'Ag',f:'Na3[Ag(S2O3)2]',n:'sodium bis(thiosulfato)argentate(I)',note:'Slide viết sai chính tả “thiosunfato”.'},
+ {g:'Ag',f:'K[Ag(CN)2]',n:'potassium dicyanoargentate(I)'},
+ {g:'Ag',f:'[Ag(NH3)2]4[Fe(CN)6]',n:'tetrakis[diamminesilver(I)] hexacyanoferrate(II)',note:'Slide ghi “diammineargentate(I) hexacyanoferrate(II)”. [Ag(NH3)2]⁺ là cation nên phải gọi là diamminesilver(I), không có đuôi -ate.'},
+ {g:'Ag',f:'[Ag(NH3)2]^+',n:'ion diamminesilver(I)'},
+ {g:'Au',f:'Al[AuCl4]3',n:'aluminium tetrachloroaurate(III)'},
+ {g:'Au',f:'Na[Au(CN)2]',n:'sodium dicyanoaurate(I)',note:'Slide ghi (III); trong [Au(CN)2]⁻ Au có số oxi hóa +1 nên là (I).'},
+ {g:'Pt',f:'[Pt(py)4][PtCl4]',n:'tetrapyridineplatinum(II) tetrachloroplatinate(II)'},
+ {g:'Pt',f:'[PtCl2(NH3)2]',n:'diamminedichloroplatinum(II)'},
+ {g:'Pt',f:'[PtCl2(NH3)4][PtCl4]',n:'tetraamminedichloroplatinum(IV) tetrachloroplatinate(II)',note:'Slide ghi “diamminedichloro…”; cation có 4 phối tử NH3 nên là tetraammine.'},
+ {g:'Pt',f:'[PtBr(NH3)3]NO2',n:'triamminebromoplatinum(II) nitrite'},
+ {g:'Pt',f:'[Pt(C2O4)(NH3)2]',n:'diammineoxalatoplatinum(II)'},
+ {g:'Pt',f:'[Pt(NH3)4][PtCl4]',n:'tetraammineplatinum(II) tetrachloroplatinate(II)'},
+ {g:'Pt',f:'[PtCl(NO2)(NH3)4]SO4',n:'tetraamminechloronitroplatinum(IV) sulfate',note:'Slide ghi (II); cation 2+ với Cl⁻ và NO2⁻ nên Pt có số oxi hóa +4.'},
+ {g:'Pt',f:'K2[PtCl6]',n:'potassium hexachloroplatinate(IV)'},
+ {g:'Pt',f:'[Pt(OH)(H2O)(NH3)2]NO3',n:'diammineaquahydroxoplatinum(II) nitrate'},
+ {g:'Pt',f:'[Pt(en)2]^2+',n:'ion bis(ethylenediamine)platinum(II)'},
+ {g:'Pt',f:'[(NH3)3Pt(SCN)Pt(NH3)3]Cl3',n:'hexaammine-μ-thiocyanatodiplatinum(II) chloride'},
+ {g:'Cr',f:'[Cr(NH3)6]Cl3',n:'hexaamminechromium(III) chloride'},
+ {g:'Cr',f:'[CrCl4(H2O)2]^-',n:'ion diaquatetrachlorochromate(III)'},
+ {g:'Cr',f:'[Cr(H2O)(NH3)5](NO3)3',n:'pentaammineaquachromium(III) nitrate'},
+ {g:'Cr',f:'[CrCl2(NH3)4]Cl',n:'tetraamminedichlorochromium(III) chloride'},
+ {g:'Cr',f:'[Cr(CO)6]',n:'hexacarbonylchromium(0)'},
+ {g:'Cr',f:'[CrCl2(H2O)4]Cl',n:'tetraaquadichlorochromium(III) chloride'},
+ {g:'Cr',f:'[Cr(en)3]Cl3',n:'tris(ethylenediamine)chromium(III) chloride'},
+ {g:'Cr',f:'[Cr(NH3)6](NO3)3',n:'hexaamminechromium(III) nitrate'},
+ {g:'Cr',f:'[CrCl2(en)2]2[PdCl4]',n:'bis(ethylenediamine)dichlorochromium(III) tetrachloropalladate(II)'},
+ {g:'Cr',f:'[Cr(NO2)2(NH3)4][Cr(NO2)4(NH3)2]',n:'tetraamminedinitrochromium(III) diamminetetranitrochromate(III)'},
+ {g:'Cr',f:'(NH4)3[Cr(NSC)6]',n:'ammonium hexa(isothiocyanato)chromate(III)'},
+ {g:'Cr',f:'NH4[Cr(NCS)4(NH3)2]',n:'ammonium diamminetetrathiocyanatochromate(III)'},
+ {g:'Cr',f:'[Cr(C6H6)2]',n:'dibenzenechromium(0)'},
+ {g:'Cr',f:'[Cr2(NH3)9(OH)2]^4+',n:'nonaamminedihydroxodichromium(III)'},
+ {g:'Co',f:'[Co(NH3)6]Cl3',n:'hexaamminecobalt(III) chloride'},
+ {g:'Co',f:'[CoCl(H2O)5]Cl2',n:'pentaaquachlorocobalt(III) chloride'},
+ {g:'Co',f:'[CoBr2(NH3)4]2[ZnCl4]',n:'tetraamminedibromocobalt(III) tetrachlorozincate(II)',note:'Slide ghi “tetrachlorozincate” (thiếu số oxi hóa); Zn trong [ZnCl4]²⁻ là (II).'},
+ {g:'Co',f:'[CoBr(NH3)5]SO4',n:'pentaamminebromocobalt(III) sulfate'},
+ {g:'Co',f:'[CoSO4(NH3)5]Br',n:'pentaamminesulfatocobalt(III) bromide'},
+ {g:'Co',f:'Na3[Co(NO2)6]',n:'sodium hexanitrocobaltate(III)'},
+ {g:'Co',f:'[CoCl2(en)2]Cl',n:'bis(ethylenediamine)dichlorocobalt(III) chloride'},
+ {g:'Co',f:'K3[Co(C2O4)3]',n:'potassium tris(oxalato)cobaltate(III)'},
+ {g:'Co',f:'[Co(CO3)(NH3)5]2[CuCl4]',n:'pentaamminecarbonatocobalt(III) tetrachlorocuprate(II)'},
+ {g:'Co',f:'[Co(Cl)(en)2(NH3)]SO4',n:'amminebis(ethylenediamine)chlorocobalt(III) sulfate'},
+ {g:'Co',f:'[Co(CN)2(en)2]ClO3',n:'bis(ethylenediamine)dicyanocobalt(III) chlorate'},
+ {g:'Co',f:'[Co(CO3)(NH3)5]Cl',n:'pentaamminecarbonatocobalt(III) chloride'},
+ {g:'Co',f:'[Co(NO3)3(NH3)3]',n:'triamminetrinitratocobalt(III)'},
+ {g:'Co',f:'[CoCl2(en)2].H2O',n:'bis(ethylenediamine)dichlorocobalt(II) monohydrate'},
+ {g:'Co',f:'[Co(NH3)5Cl]Cl2',n:'pentaamminechlorocobalt(III) chloride'},
+ {g:'Co',f:'[Co(en)3](NO3)3',n:'tris(ethylenediamine)cobalt(III) nitrate'},
+ {g:'Ni',f:'K2[NiF6]',n:'potassium hexafluoronickelate(IV)'},
+ {g:'Ni',f:'[Ni(C2O4)(H2O)]',n:'aquaoxalatonickel(II)'},
+ {g:'Ni',f:'[Ni(NH3)6]3[Co(NO2)6]2',n:'hexaamminenickel(II) hexanitrocobaltate(III)'},
+ {g:'Ni',f:'[Ni(CO)4]',n:'tetracarbonylnickel(0)'},
+ {g:'Ni',f:'[Ni(CN)4]^2-',n:'ion tetracyanonickelate(II)'},
+ {g:'x',f:'H2[SiF6]',n:'hexafluorosilicic acid'},
+ {g:'x',f:'[Ru(H2O)(NH3)5]Cl2',n:'pentaammineaquaruthenium(II) chloride'},
+ {g:'Hg',f:'K2[HgI4]',n:'potassium tetraiodomercurate(II)'},
+ {g:'x',f:'Na2[Zn(OH)4]',n:'sodium tetrahydroxozincate(II)'},
+ {g:'x',f:'[Zn(py)2Cl2]',n:'dichlorobis(pyridine)zinc(II)'},
+ {g:'x',f:'[Mn(H2O)6]^2+',n:'ion hexaaquamanganese(II)'},
+ {g:'x',f:'[AlH6]^3-',n:'ion hexahydridoaluminate(III)'},
+ {g:'x',f:'[VS4]^3-',n:'ion tetrathiovanadate(V)'}];
+// Quy tắc lý thuyết [câu hỏi, đáp án đúng, 3 nhiễu, giải thích]
+const RULE=[
+ ['Khi gọi tên một muối phức, thứ tự đọc là:','Cation trước, anion sau',['Anion trước, cation sau','Phối tử trước, kim loại sau','Đọc theo thứ tự tăng dần số oxi hóa'],'Nguyên tắc: cation đọc trước, anion đọc sau.'],
+ ['Khi gọi tên cầu nội, các phối tử được sắp xếp:','Theo thứ tự bảng chữ cái, bất kể anion hay trung hòa (bỏ qua tiền tố số)',['Phối tử anion trước, phối tử trung hòa sau','Phối tử trung hòa trước, phối tử anion sau','Theo số lượng phối tử giảm dần'],'Trong tên gọi: xếp theo bảng chữ cái. (Thứ tự anion → trung hòa chỉ áp dụng khi viết công thức.)'],
+ ['Khi viết công thức cầu nội, thứ tự là:','Nguyên tử trung tâm → phối tử anion → phối tử trung hòa',['Phối tử trung hòa → phối tử anion → nguyên tử trung tâm','Phối tử anion → nguyên tử trung tâm → phối tử trung hòa','Nguyên tử trung tâm → phối tử trung hòa → phối tử anion'],'Cầu nội viết trong ngoặc vuông; các phối tử cùng loại xếp theo thứ tự chữ cái của công thức.'],
+ ['Tên cầu nội được cấu tạo theo thứ tự:','Số phối tử + tên phối tử + tên nguyên tử trung tâm + hóa trị',['Tên nguyên tử trung tâm + hóa trị + số phối tử + tên phối tử','Tên phối tử + hóa trị + tên nguyên tử trung tâm','Hóa trị + số phối tử + tên nguyên tử trung tâm'],'Slide: tên cầu nội = số phối tử + tên phối tử + tên nguyên tử trung tâm + hóa trị.'],
+ ['Tên nguyên tử trung tâm trong phức anion được gọi bằng:','Tên gốc (Latin) của nguyên tố + đuôi -ate',['Tên riêng của nguyên tố, không đổi','Tên nguyên tố + đuôi -ide','Tên nguyên tố + đuôi -ous'],'Ví dụ: Fe → ferrate, Cu → cuprate, Ag → argentate.'],
+ ['Tên nguyên tử trung tâm trong phức cation hoặc phức trung hòa:','Tên riêng của nguyên tố + mức oxi hóa (số La Mã)',['Tên Latin + đuôi -ate','Tên nguyên tố + đuôi -ide','Chỉ tên nguyên tố, không ghi mức oxi hóa'],'Ví dụ: [Ni(CO)4] – tetracarbonylnickel(0); [Ag(NH3)2]⁺ – diamminesilver(I).'],
+ ['Phối tử nhiều càng (hoặc tên phối tử đã có tiền tố số) được chỉ số lượng bằng:','bis, tris, tetrakis… và tên phối tử đặt trong ngoặc đơn',['di, tri, tetra… không dùng ngoặc','mono, poly… trước tên phối tử','Không cần chỉ số lượng'],'Chỉ số nhóm = chỉ số đơn + kis (2 – bis, 3 – tris).'],
+ ['Phối tử là anion kết thúc bằng -ide, khi làm phối tử đổi thành:','-o (chloride → chloro)',['-ito','-ato','-ous'],'-ide → -o; -ite → -ito; -ate → -ato.'],
+ ['Phối tử là anion kết thúc bằng -ite, khi làm phối tử đổi thành:','-ito (nitrite → nitrito)',['-o','-ato','-ido'],'-ite → -ito.'],
+ ['Phối tử là anion kết thúc bằng -ate, khi làm phối tử đổi thành:','-ato (sulfate → sulfato)',['-o','-ito','-ado'],'-ate → -ato.'],
+ ['Ký hiệu nào đặt trước tên phối tử cầu nối?','μ (nối bằng dấu gạch nối)',['σ','π','η'],'Ví dụ: hexaammine-μ-thiocyanatodiplatinum(II) chloride.'],
+ ['Phối tử SCN⁻ có thể cho cặp electron qua hai nguyên tử, được phân biệt bằng:','thiocyanato-S và thiocyanato-N (hoặc isothiocyanato)',['thiocyanato-C và thiocyanato-O','cyanato và thiocyanato-μ','Không phân biệt được'],'Ví dụ: pentaaqua(thiocyanato-N)iron(III) sulfate.'],
+ ['Số phối trí của phức chất là:','Số phối tử (số liên kết phối trí) trong cầu nội',['Số phối tử trong cầu ngoại','Số oxi hóa của nguyên tử trung tâm','Tổng điện tích của phức'],'Slide: số phối tử trong cầu nội gọi là số phối trí.'],
+ ['Phức chất gồm hai phần là:','Cầu nội và cầu ngoại',['Cation và proton','Chất oxi hóa và chất khử','Phối tử và chất tạo gốc'],'Cầu nội: chất tạo phức + phối tử, viết trong ngoặc vuông.'],
+ ['Hệ danh pháp nào gọi tên được tất cả hợp chất vô cơ, kể cả phức chất, và tương thích hoàn toàn với công thức?','Tên quốc tế (IUPAC)',['Tên riêng','Tên truyền thống','Tên thương mại'],'Tên truyền thống không gọi được phức chất; tên riêng chỉ có cho một số chất thông dụng.'],
+ ['Với nguyên tố có 4 mức oxi hóa (như Cl), từ thấp nhất đến cao nhất, tên acid lần lượt là:','hypo…ous, …ous, …ic, per…ic',['…ous, hypo…ous, …ic, per…ic','hypo…ic, …ic, …ous, per…ous','…ic, …ous, per…ic, hypo…ous'],'HClO – hypochlorous; HClO2 – chlorous; HClO3 – chloric; HClO4 – perchloric.'],
+ ['Với nguyên tố có 2 mức oxi hóa, muối của mức thấp và mức cao lần lượt có đuôi:','-ite và -ate',['-ate và -ite','-ide và -ate','-ous và -ic'],'Mức thấp: acid -ous / muối -ite; mức cao: acid -ic / muối -ate (VD: Na2SO3 sulfite, Na2SO4 sulfate).'],
+ ['Anion đơn giản (không chứa oxy) trong muối của acid hydric có đuôi:','-ua (tên IUPAC: -ide)',['-ate','-ite','-ic'],'VD: NaCl – natri clorua (sodium chloride).'],
+ ['Phối tử một càng là phối tử:','Chỉ tạo một liên kết phối trí với nguyên tử trung tâm (VD H2O, NH3)',['Tạo hai liên kết phối trí','Luôn là anion','Luôn mang điện tích dương'],'Phối tử hai càng, ba càng… tạo 2, 3… liên kết phối trí (VD ethylenediamine).']];
+
+const TOPICS=[
+ {id:'trad',n:'Danh pháp truyền thống',d:'Acid – muối, hậu tố -ous/-ic/-ite/-ate, hypo-/per-'},
+ {id:'pre',n:'Tiền tố & chỉ số',d:'mono, di, tri… dodeca; bis, tris, tetrakis'},
+ {id:'lig',n:'Tên phối tử',d:'fluoro, cyano, aqua, ammine, carbonyl, en, py…'},
+ {id:'metal',n:'Tên kim loại trong phức',d:'Cation, anion (ferrate…) và tên Latin'},
+ {id:'f2n',n:'Phức chất: công thức → tên',d:'Gọi tên IUPAC các phức Fe, Cu, Ag, Au, Pt, Cr, Co, Ni…'},
+ {id:'n2f',n:'Phức chất: tên → công thức',d:'Viết công thức từ tên gọi'},
+ {id:'ox',n:'Số oxi hóa kim loại trung tâm',d:'Suy ra từ tên gọi của phức'},
+ {id:'rule',n:'Quy tắc danh pháp (lý thuyết)',d:'Cách đọc, thứ tự phối tử, đuôi -o/-ato/-ate…'}];
+
+/* ---------- SINH CÂU HỎI ---------- */
+const CATAN=[['iron','ferrate'],['copper','cuprate'],['silver','argentate'],['gold','aurate'],['platinum','platinate'],['chromium','chromate'],['cobalt','cobaltate'],['nickel','nickelate'],['zinc','zincate'],['mercury','mercurate'],['palladium','palladate']];
+const LSWAP=[[/chloro/,'bromo'],[/bromo/,'chloro'],[/(?<!thio)cyano/,'nitro'],[/nitro(?!syl)/,'nitrito'],[/ammine/,'aqua'],[/aqua/,'ammine'],[/hydroxo/,'aqua'],[/carbonyl/,'nitrosyl'],[/oxalato/,'carbonato'],[/carbonato/,'oxalato'],[/sulfato/,'sulfito'],[/fluoro/,'chloro'],[/iodo/,'bromo'],[/ethylenediamine/,'pyridine'],[/pyridine/,'ethylenediamine']];
+const PSWAP=[['hexa','penta'],['penta','hexa'],['tetra','hexa'],['tris(','bis('],['bis(','tris(']];
+function perturbName(n){const c=[];const m=n.match(/\((0|IV|V|I{1,3})\)/);
+  if(m)for(const r of shuffle(['0','I','II','III','IV','V']).filter(x=>x!==m[1]).slice(0,2))c.push(n.replace(m[0],'('+r+')'));
+  for(const [re,b] of shuffle(LSWAP))if(re.test(n)){c.push(n.replace(re,b));break}
+  for(const [a,b] of shuffle(PSWAP))if(n.includes(a)){c.push(n.replace(a,b));break}
+  for(const [cat,an] of shuffle(CATAN)){if(n.includes(an+'(')){c.push(n.replace(an+'(',cat+'('));break}if(n.includes(cat+'(')){c.push(n.replace(cat+'(',an+'('));break}}
+  return shuffle(c).filter(x=>x!==n)}
+function perturbF(f){const c=[];let ms=[...f.matchAll(/([\)\]])(\d+)/g)];if(!ms.length)ms=[...f.matchAll(/([A-Za-z])(\d+)/g)];
+  for(const m of shuffle(ms).slice(0,3)){const old=m[2];const nw=shuffle(['2','3','4','6'].filter(x=>x!==old))[0];const i=m.index+m[1].length;c.push(f.slice(0,i)+nw+f.slice(i+old.length))}
+  return c.filter(x=>x!==f)}
+const ROM={'0':0,'I':1,'II':2,'III':3,'IV':4,'V':5};
+const oxOf=n=>{const a=[...n.matchAll(/\((0|IV|V|I{1,3})\)/g)];return a.length===1?ROM[a[0][1]]:null};
+const sgn=v=>v>0?'+'+v:''+v;
+
+function ids(t){const r=[];
+ if(t==='trad'){ACID.forEach((_,i)=>{r.push('trad:'+i+':a','trad:'+i+':s','trad:'+i+':r')});CATION.forEach((_,i)=>r.push('trad:c'+i))}
+ if(t==='pre'){PRE.forEach((_,i)=>r.push('pre:'+i+':a','pre:'+i+':b'));GPRE.forEach((_,i)=>r.push('pre:g'+i))}
+ if(t==='lig')LIG.forEach((_,i)=>r.push('lig:'+i+':a','lig:'+i+':b'));
+ if(t==='metal'){METAL.forEach((_,i)=>r.push('metal:'+i+':c','metal:'+i+':a'));LATIN.forEach((_,i)=>r.push('metal:L'+i))}
+ if(t==='f2n')CX.forEach((_,i)=>r.push('f2n:'+i));
+ if(t==='n2f')CX.forEach((_,i)=>r.push('n2f:'+i));
+ if(t==='ox')CX.forEach((x,i)=>{if(oxOf(x.n)!==null)r.push('ox:'+i)});
+ if(t==='rule')RULE.forEach((_,i)=>r.push('rule:'+i));
+ return r}
+const tname=t=>TOPICS.find(x=>x.id===t).n;
+function build(id){const p=id.split(':');const t=p[0];let q;
+ if(t==='trad'){
+  if(p[1][0]==='c'){const c=CATION[+p[1].slice(1)];q={stem:'Tên truyền thống của cation sau là gì?',big:fm(c.f),o:pick(c.n,CATION.map(x=>x.n).filter(x=>x!==c.n),['ion đồng (III)','ion amoni (II)','ion natri (I)']),a:c.n,e:`<b>${fm(c.f)}</b> – ${c.n}`}}
+  else{const i=+p[1],r=ACID[i],same=ACID.filter(x=>x.g===r.g&&x!==r),other=ACID.filter(x=>x.g!==r.g);let note=r.note;
+   if(p[2]==='a')q={stem:'Tên acid của công thức sau là gì?',big:fm(r.f),o:pick(r.a,same.map(x=>x.a),other.map(x=>x.a)),a:r.a,e:`<b>${fm(r.f)}</b> – ${r.a}; muối natri: ${fm(r.sf)} – ${r.s}`};
+   else if(p[2]==='s')q={stem:'Tên muối của công thức sau là gì?',big:fm(r.sf),o:pick(r.s,same.map(x=>x.s),other.map(x=>x.s)),a:r.s,e:`<b>${fm(r.sf)}</b> – ${r.s} (từ ${r.a})`};
+   else q={stem:'Công thức của “'+r.a+'” là:',big:null,o:pick(r.f,same.map(x=>x.f),other.map(x=>x.f)),a:r.f,e:`<b>${r.a}</b> = ${fm(r.f)}`,fo:true};
+   q.note=note}}
+ else if(t==='pre'){
+  if(p[1][0]==='g'){const [n,w]=GPRE[+p[1].slice(1)];q={stem:'Chỉ số nhóm (dùng cho phối tử nhiều càng) ứng với '+n+' là:',o:pick(w,['bis','tris','tetrakis','pentakis'],['di','tri','tetra']),a:w,e:`Chỉ số nhóm = chỉ số đơn + kis; đặc biệt 2 – bis, 3 – tris. Với ${n}: <b>${w}</b>.`}}
+  else{const i=+p[1],[n,w]=PRE[i];
+   if(p[2]==='a')q={stem:'Tiền tố chỉ số '+n+' là:',o:pick(w,PRE.map(x=>x[1])),a:w,e:`${n} – <b>${w}</b>`};
+   else q={stem:'Tiền tố “'+w+'” ứng với số:',o:pick(''+n,PRE.map(x=>''+x[0])),a:''+n,e:`<b>${w}</b> = ${n}`}}}
+ else if(t==='lig'){const i=+p[1],l=LIG[i],same=LIG.filter(x=>x.t===l.t&&x!==l),other=LIG.filter(x=>x.t!==l.t);
+  const base=l.f.replace(/\s{2}\(.*\)/,'');const extra=l.f.includes('  (')?l.f.match(/\((.*)\)/)[1]:'';
+  if(p[2]==='a')q={stem:'Tên phối tử của '+(extra?'(' +extra+')':'')+' là:',big:fm(base),o:pick(l.n,same.map(x=>x.n),other.map(x=>x.n)),a:l.n,e:`<b>${fm(base)}</b> – ${l.n} <span class="small">(${l.t})</span>`};
+  else q={stem:'Phối tử “'+l.n+'” có công thức:',o:pick(base,same.map(x=>x.f.replace(/\s{2}\(.*\)/,'')),other.map(x=>x.f.replace(/\s{2}\(.*\)/,''))),a:base,e:`<b>${l.n}</b> = ${fm(base)} <span class="small">(${l.t})</span>`,fo:true};
+  q.note=l.note}
+ else if(t==='metal'){
+  if(p[1][0]==='L'){const [s,n]=LATIN[+p[1].slice(1)];q={stem:'Tên Latin của nguyên tố '+s+' là:',o:pick(n,LATIN.map(x=>x[1])),a:n,e:`${s} – <b>${n}</b>`}}
+  else{const m=METAL[+p[1]];
+   if(p[2]==='c')q={stem:'Tên của '+m[0]+' trong phức cation / phức trung hòa:',o:pick(m[1],METAL.map(x=>x[1])),a:m[1],e:`${m[0]}: phức cation – <b>${m[1]}</b>; phức anion – ${m[2]}`};
+   else q={stem:'Tên của '+m[0]+' trong phức anion:',o:pick(m[2],METAL.map(x=>x[2])),a:m[2],e:`${m[0]}: phức anion – <b>${m[2]}</b>; phức cation – ${m[1]}`}}}
+ else if(t==='f2n'||t==='n2f'||t==='ox'){const i=+p[1],c=CX[i],grp=CX.filter(x=>x.g===c.g&&x!==c),oth=CX.filter(x=>x.g!==c.g);
+  if(t==='f2n')q={stem:'Gọi tên hợp chất sau theo danh pháp IUPAC:',big:fm(c.f),o:pick(c.n,perturbName(c.n).slice(0,2),grp.map(x=>x.n),oth.map(x=>x.n)),a:c.n,e:`<b>${fm(c.f)}</b><br>${c.n}`};
+  else if(t==='n2f')q={wrap:true,stem:'Công thức nào ứng với tên sau?',big:c.n,o:pick(c.f,perturbF(c.f).slice(0,2),grp.map(x=>x.f),oth.map(x=>x.f)),a:c.f,e:`<b>${c.n}</b><br>${fm(c.f)}`,fo:true};
+  else{const v=oxOf(c.n);let vs=shuffle([0,1,2,3,4,5].filter(x=>x!==v)).slice(0,3).concat(v).sort((a,b)=>a-b).map(sgn);
+   q={stem:'Số oxi hóa của kim loại trung tâm trong phức sau là:',big:fm(c.f),o:vs,a:sgn(v),e:`<b>${fm(c.f)}</b> – ${c.n}`,keep:true}}
+  q.note=c.note?'⚠ '+c.note:''}
+ else if(t==='rule'){const r=RULE[+p[1]];q={stem:r[0],o:pick(r[1],r[2]),a:r[1],e:r[3]}}
+ q.id=id;q.topic=t;q.o=q.keep?q.o:shuffle(q.o);q.ai=q.o.indexOf(q.a);return q}
+
+/* ---------- ỨNG DỤNG ---------- */
+const KEY='hvc-danhphap-v1';let store={wrong:[],best:null};try{Object.assign(store,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let Q=[],S=null;
+function renderSetup(){$('topics').innerHTML=TOPICS.map(t=>`<label class="topic"><input type="checkbox" value="${t.id}" checked><div><b>${t.n}</b><span>${t.d} · ${ids(t.id).length} câu</span></div></label>`).join('');
+  document.querySelectorAll('#topics input').forEach(i=>i.onchange=poolInfo);$('wc').textContent=store.wrong.length;poolInfo()}
+const sel=()=>[...document.querySelectorAll('#topics input:checked')].map(i=>i.value);
+function poolInfo(){const n=sel().reduce((a,t)=>a+ids(t).length,0);$('pool').textContent='Có '+n+' câu trong các nội dung đã chọn. Đáp án sai được xáo lại ở mỗi lượt.'+(store.best!=null?' Điểm cao nhất: '+store.best.toFixed(0)+'%.':'');$('start').disabled=!n}
+function begin(idl,mode){Q=idl.map(build);S={mode,ans:Array(Q.length).fill(-1),cur:0,done:false};
+  $('setup').classList.add('hide');$('result').classList.add('hide');$('quiz').classList.remove('hide');render();window.scrollTo({top:0})}
+function render(){const q=Q[S.cur],a=S.ans[S.cur],study=S.mode==='study';
+  $('topicTag').textContent=tname(q.topic);$('qn').textContent='Câu '+(S.cur+1)+' / '+Q.length;$('stem').innerHTML=q.stem;
+  const b=$('big');if(q.big){b.className='big'+(q.wrap?' wrap':'');b.innerHTML=q.big}else b.classList.add('hide');
+  $('opts').innerHTML=q.o.map((o,i)=>{let c='opt';if(study&&a>=0){if(i===q.ai)c+=' ok';else if(i===a)c+=' bad'}else if(a===i)c+=' sel';
+    return `<button class="${c}" data-i="${i}" ${study&&a>=0?'disabled':''}><i>${'ABCD'[i]}</i><span class="f">${q.fo?fm(o):o}</span></button>`}).join('');
+  document.querySelectorAll('#opts button').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.i));
+  const fb=$('fb');if(study&&a>=0){const ok=a===q.ai;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'✔ <b>Chính xác!</b>':'✘ <b>Chưa đúng.</b> Đáp án: <b>'+'ABCD'[q.ai]+'</b>')+'<div style="margin-top:6px">'+q.e+'</div>'+(q.note?`<div class="note">${q.note}</div>`:'')}else fb.className='fb hide';
+  $('prev').disabled=S.cur===0;$('next').disabled=S.cur===Q.length-1;
+  let d=0,ok=0;S.ans.forEach((x,i)=>{if(x>=0){d++;if(x===Q[i].ai)ok++}});
+  $('sDone').textContent=d+'/'+Q.length;$('sOk').textContent=study?ok:'–';$('sBad').textContent=study?d-ok:'–';$('bar').style.width=d/Q.length*100+'%';
+  $('map').innerHTML=S.ans.map((x,i)=>{let c='';if(x>=0)c=study?(x===Q[i].ai?'correct':'wrong'):'chosen';if(i===S.cur)c+=' cur';return `<button class="${c}" data-i="${i}">${i+1}</button>`}).join('');
+  document.querySelectorAll('#map button').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;render()})}
+function pickOpt(i){if(S.mode==='study'&&S.ans[S.cur]>=0)return;S.ans[S.cur]=(S.mode==='test'&&S.ans[S.cur]===i)?-1:i;render()}
+const go=d=>{const n=S.cur+d;if(n>=0&&n<Q.length){S.cur=n;render();window.scrollTo({top:0})}};
+function finish(){const un=S.ans.filter(x=>x<0).length;if(un&&!confirm('Còn '+un+' câu chưa làm. Vẫn nộp bài?'))return;
+  let ok=0;const by={};const wrong=[];Q.forEach((q,i)=>{const t=q.topic;by[t]=by[t]||[0,0];by[t][1]++;if(S.ans[i]===q.ai){ok++;by[t][0]++;store.wrong=store.wrong.filter(x=>x!==q.id)}else{wrong.push(i);if(!store.wrong.includes(q.id))store.wrong.push(q.id)}});
+  const pc=ok/Q.length*100;if(store.best==null||pc>store.best)store.best=pc;save();
+  $('quiz').classList.add('hide');$('result').classList.remove('hide');window.scrollTo({top:0});
+  $('resbox').innerHTML=`<div class="score">${ok}<span style="font-size:22px">/${Q.length}</span> <span style="font-size:22px;color:var(--muted)">(${pc.toFixed(0)}%)</span></div>
+  <div class="bars">${Object.keys(by).map(t=>`<div class="bar"><span>${tname(t)}</span><div class="t"><i style="width:${by[t][0]/by[t][1]*100}%"></i></div><span>${by[t][0]}/${by[t][1]}</span></div>`).join('')}</div>
+  <button class="primary" id="r1">← Về trang chọn</button> <button id="r2">Làm lại bộ này (xáo mới)</button>
+  <h2 style="margin-top:20px">Các câu cần xem lại (${wrong.length})</h2>
+  ${wrong.map(i=>{const q=Q[i],a=S.ans[i];return `<div class="item"><div class="small">Câu ${i+1} · ${tname(q.topic)}</div><div class="stem" style="font-size:16px;margin-top:4px">${q.stem}</div>${q.big?`<div class="big" style="font-size:20px;padding:8px 12px">${q.big}</div>`:''}
+   <div class="ans">Bạn chọn: <b style="color:var(--red)">${a>=0?(q.fo?fm(q.o[a]):q.o[a]):'(bỏ trống)'}</b><br>Đáp án đúng: <b style="color:var(--green)">${q.fo?fm(q.a):q.a}</b></div>${q.note?`<div class="fb"><div class="note" style="margin:0">${q.note}</div></div>`:''}</div>`}).join('')||'<p>🎉 Bạn đã trả lời đúng tất cả!</p>'}`;
+  $('r1').onclick=home;$('r2').onclick=()=>begin(Q.map(q=>q.id),S.mode)}
+function home(){$('quiz').classList.add('hide');$('result').classList.add('hide');$('setup').classList.remove('hide');renderSetup()}
+$('start').onclick=()=>{let l=shuffle(sel().flatMap(ids));const c=$('count').value;if(c!=='all')l=l.slice(0,+c);begin(l,$('mode').value)};
+$('retry').onclick=()=>{if(!store.wrong.length){alert('Chưa có câu sai nào được lưu.');return}begin(shuffle(store.wrong),$('mode').value)};
+$('all').onclick=()=>{document.querySelectorAll('#topics input').forEach(i=>i.checked=true);poolInfo()};
+$('none').onclick=()=>{document.querySelectorAll('#topics input').forEach(i=>i.checked=false);poolInfo()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('submit').onclick=finish;$('back').onclick=()=>{if(confirm('Thoát và bỏ bài đang làm?'))home()};
+document.addEventListener('keydown',e=>{if($('quiz').classList.contains('hide')||e.ctrlKey||e.altKey||e.metaKey)return;const k=e.key.toUpperCase();
+  if(k.length===1&&'ABCD'.includes(k))pickOpt('ABCD'.indexOf(k));else if(k.length===1&&'1234'.includes(k))pickOpt(+k-1);else if(k==='ARROWRIGHT')go(1);else if(k==='ARROWLEFT')go(-1)});
+renderSetup();
+</script></body></html>
